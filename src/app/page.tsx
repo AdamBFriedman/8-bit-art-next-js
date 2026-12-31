@@ -7,7 +7,7 @@ import MikeWazowski from '@/Components/Disney/MikeWazowski';
 import Pluto from '@/Components/Disney/Pluto';
 import Scrooge from '@/Components/Disney/Scrooge';
 import SheHulk from '@/Components/Disney/SheHulk';
-import TinkerBell from '@/Components/Disney/Tinkerbell';
+import TinkerBell from '@/Components/Disney/TinkerBell';
 import WallE from '@/Components/Disney/WallE';
 import Zazu from '@/Components/Disney/Zazu';
 import CaptainAmerica from '@/Components/Marvel/CaptainAmerica';
@@ -81,7 +81,7 @@ import Raphael from '@/Components/TMNT/Raphael';
 
 export default function Home() {
   return (
-    <main className="mainWrapper">
+    <main className="mainWrapper" aria-label="Pixel art gallery">
       <Snoopy />
       <Jerry />
       <DocAndMarty />

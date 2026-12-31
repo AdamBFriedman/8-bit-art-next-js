@@ -293,109 +293,85 @@
 
 body {
   background-color: var(--white);
-  display: inline-flex;
-  flex-wrap: wrap;
 }
 
 .mainWrapper {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
+  box-sizing: border-box;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 288px), 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: clamp(16px, 2vw, 24px);
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px 16px;
 }
 
-.componentWrapper {
-  margin: 1em;
+.pixelArt {
+  --pixel-size: min(4px, calc(100cqw / var(--columns)));
+  position: relative;
+  width: max-content;
+  max-width: 100%;
 }
 
 .wrapper {
   display: flex;
 }
 
-.mario div,
-.ghost div,
-.flower div,
-.mushroom div,
-.pokeball div,
-.scrooge div,
-.gameboy div,
-.goomba div,
-.pacmanGhost div,
-.pluto div,
-.batman div,
-.nesController div,
-.marioGhost div,
-.waldo div,
-.triforce div,
-.banana div,
-.donatello div,
-.michelangelo div,
-.leonardo div,
-.raphael div,
-.zazu div,
-.ryu div,
-.punisher div,
-.garfield div,
-.thor div,
-.potLeaf div,
-.autobot div,
-.rick div,
-.goku div,
-.deadpool div,
-.grumpyCat div,
-.adventureTime div,
-.george div,
-.smurf div,
-.creeper div,
-.freddy div,
-.bambi div,
-.flounder div,
-.steve div,
-.qbert div,
-.wallE div,
-.megaman div,
-.pikachu div,
-.ucf div,
-.mikeWazowski div,
-.powerpuff div,
-.rollingStones div,
-.captainAmerica div,
-.pringles div,
-.togepi div,
-.rollingStones div,
-.powerpuff div,
-.koopa div,
-.rainbowStar div,
-.eminem div,
-.ernie div,
-.brianGriffin div,
-.donaldDuck div,
-.monopoly div,
-.squidward div,
-.lionKing div,
-.mj div,
-.klay div,
-.flash div,
-.juggernaut div,
-.r2d2 div,
-.ludwigVon div,
-.bert div,
-.cuphead div,
-.doug div,
-.raccoonMario div,
-.frogMario div,
-.genie div,
-.ironMan div,
-.blooperMario div,
-.marioWedding div,
-.dragonite div,
-.tinkerBell div,
-.sheHulk div,
-.kingHippo div,
-.docAndMarty div,
-.jerry div,
-.snoopy div {
-  width: 4px;
-  height: 4px;
+.pixelArt > .wrapper {
+  background-color: transparent;
+}
+
+.wrapper > div {
+  flex: 0 0 auto;
+  width: var(--pixel-size);
+  height: var(--pixel-size);
+}
+
+.pixelArtTooltip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  width: max-content;
+  max-width: min(240px, calc(100vw - 32px));
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+  z-index: 1;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  letter-spacing: 0.5px;
+}
+
+.pixelArtTooltip::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid #764ba2;
+}
+
+.pixelArt:hover .pixelArtTooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixelArtTooltip {
+    transition: none;
+  }
 }
 
 /* This will turn your visual grid on and off*/

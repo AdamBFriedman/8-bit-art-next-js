@@ -320,7 +320,7 @@ export const eminemGrid = [
     'eminemSkin',
     'eminemWatch',
     'black',
-    'eminemPantsx',
+    'eminemPants',
     'black',
   ],
   [

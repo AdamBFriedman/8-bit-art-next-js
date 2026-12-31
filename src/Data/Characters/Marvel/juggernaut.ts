@@ -345,7 +345,7 @@ export const juggernautGrid = [
     'juggernautSuit',
     'juggernautSuit',
     'juggernautGrey',
-    'juggernautSui',
+    'juggernautSuit',
     'white',
     'white',
     'white',
