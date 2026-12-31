@@ -27,6 +27,8 @@ npm audit
 ```
 
 The browser tests run against the production build, so run `npm run build` first.
+Type-checking uses TypeScript 7; Next.js and ESLint use the TypeScript 6
+compatibility API until they support the TypeScript 7 API.
 Dependabot checks npm packages and GitHub Actions weekly. Automatic merging of
 patch and minor updates requires repository auto-merge and branch protection
 that requires the `build-and-test` CI check.
