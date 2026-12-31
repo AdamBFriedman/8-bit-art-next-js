@@ -4,9 +4,11 @@ A responsive gallery of CSS pixel art built with Next.js.
 
 ## Development
 
-Use Node.js 20.9 or later and npm:
+Use Node.js 20.9 or later and npm. The `.nvmrc` selects Node.js 24 for local
+development and Netlify builds:
 
 ```sh
+nvm use
 npm ci
 npm run dev
 ```
